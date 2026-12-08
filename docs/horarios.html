@@ -5,10 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Horários e Itinerários de Ônibus — Prefeitura de Vitória da Conquista (protótipo)</title>
   <meta name="description" content="Consulte horários de saída e itinerários das linhas de ônibus por número, bairro ou ponto de referência.">
+  <meta name="theme-color" content="#0b4f8a">
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
+
   <a class="skip-link" href="#conteudo">Ir para o conteúdo principal</a>
 
   <div class="barra-util" role="region" aria-label="Contato e ajustes de leitura">
@@ -38,50 +40,51 @@
           <li>
             <button type="button" aria-expanded="false" aria-controls="painel-servicos">Serviços <span class="seta" aria-hidden="true">▾</span></button>
             <div class="painel" id="painel-servicos" hidden>
-              <h2>Mais procurados</h2>
-              <ul>
-                <li><a href="horarios.html" aria-current="page">Horários de ônibus</a></li>
-                <li><a href="index.html#servicos">IPTU e tributos</a></li>
-                <li><a href="index.html#servicos">Saúde e marcação</a></li>
-                <li><a href="index.html#servicos">Nota Fiscal Eletrônica</a></li>
-              </ul>
+              <h2>Transporte</h2><ul><li><a href="horarios.html">Horários de ônibus</a></li></ul>
+              <h2>Tributos</h2><ul><li><a href="em-breve.html?s=IPTU%20e%20tributos">IPTU e tributos</a></li><li><a href="em-breve.html?s=Nota%20Fiscal%20Eletr%C3%B4nica">Nota Fiscal Eletrônica</a></li></ul>
+              <h2>Saúde</h2><ul><li><a href="em-breve.html?s=Sa%C3%BAde%20e%20marca%C3%A7%C3%A3o">Saúde e marcação</a></li></ul>
+              <h2>Cidadania</h2><ul><li><a href="em-breve.html?s=Portal%20da%20Transpar%C3%AAncia">Portal da Transparência</a></li><li><a href="em-breve.html?s=Concursos%20e%20sele%C3%A7%C3%B5es">Concursos e seleções</a></li></ul>
             </div>
           </li>
-          <li><a href="index.html#noticias">Notícias</a></li>
+          <li><a href="noticias.html">Notícias</a></li>
           <li>
             <button type="button" aria-expanded="false" aria-controls="painel-prefeitura">A Prefeitura <span class="seta" aria-hidden="true">▾</span></button>
             <div class="painel" id="painel-prefeitura" hidden>
               <ul>
-                <li><a href="#">Prefeito e vice</a></li>
-                <li><a href="#">Secretarias</a></li>
-                <li><a href="#">Conselhos municipais</a></li>
+                <li><a href="em-breve.html?s=Prefeito%20e%20vice">Prefeito e vice</a></li>
+                <li><a href="em-breve.html?s=Secretarias">Secretarias</a></li>
+                <li><a href="em-breve.html?s=Conselhos%20municipais">Conselhos municipais</a></li>
               </ul>
             </div>
           </li>
-          <li><a href="#">Transparência</a></li>
-          <li><a href="#">A Cidade</a></li>
+          <li><a href="em-breve.html?s=Transpar%C3%AAncia">Transparência</a></li>
+          <li><a href="em-breve.html?s=A%20Cidade">A Cidade</a></li>
         </ul>
       </nav>
     </div>
   </header>
+
 
   <main id="conteudo">
     <div class="container">
       <nav class="breadcrumb" aria-label="Você está em">
         <ol>
           <li><a href="index.html">Início</a></li>
-          <li><a href="index.html#servicos">Serviços</a></li>
-          <li><a href="#">Transporte</a></li>
+          <li><a href="servicos.html">Serviços</a></li>
+          <li><a href="servicos.html#transporte">Transporte</a></li>
           <li><span aria-current="page">Horários de Ônibus</span></li>
         </ol>
       </nav>
 
       <div class="pagina-topo">
-        <h1 id="titulo-pagina">Horários e Itinerários de Ônibus</h1>
+        <h1 id="titulo-pagina" tabindex="-1">Horários e Itinerários de Ônibus</h1>
       </div>
 
+      <p id="estado" role="status" class="aviso">Carregando linhas…</p>
+      <noscript><p class="aviso">Esta consulta precisa de JavaScript. Para informações sobre horários, ligue para <a href="tel:+557734248500">(77) 3424-8500</a>.</p></noscript>
+
       <!-- VISTA 1: lista de linhas -->
-      <div id="vista-lista">
+      <div id="vista-lista" hidden>
         <p>Consulte os horários de saída por número da linha, bairro ou ponto de referência.</p>
 
         <div class="filtro">
@@ -100,7 +103,7 @@
         </div>
 
         <h2 class="sr-only">Linhas disponíveis</h2>
-        <p class="contagem" id="contagem" aria-live="polite"></p>
+        <p class="contagem" id="contagem" role="status"></p>
         <ul class="lista-linhas" id="lista-linhas"></ul>
         <p class="aviso">Dados de linhas e horários fictícios, criados apenas para este protótipo acadêmico.</p>
       </div>
@@ -130,7 +133,7 @@
           </div>
         </fieldset>
 
-        <div aria-live="polite" id="resumo-prox" class="aviso"></div>
+        <p id="resumo-prox" class="aviso" role="status"></p>
 
         <div class="tabela-wrap">
           <table>
@@ -140,16 +143,17 @@
           </table>
         </div>
 
-        <details>
+        <details id="det-itinerario">
           <summary>Ver ruas e pontos por onde o ônibus passa</summary>
           <ol id="itinerario"></ol>
         </details>
 
         <div class="rodape-detalhe">
-          <a class="btn-link" href="#" id="link-pdf">Baixar tabela completa<span class="sr-only" id="det-pdf-linha"></span> (PDF, 420 KB)</a>
+          <button type="button" class="btn btn-sec" id="imprimir">Imprimir tabela de horários</button>
         </div>
       </section>
     </div>
+    <script type="application/json" id="dados-linhas">[{"cod":"R06","bairro":"Senhorinha Cairo","regiao":"Zona Leste","passa":["Av. Brumado","Posto de Saúde Senhorinha Cairo","Terminal Central"],"ruas":["Rua Senhorinha Cairo","Av. Brumado","Rua Gerson Sales","Praça do Posto de Saúde","Av. Lauro de Freitas","Terminal Central"],"ini":5.5,"fim":22.5,"intervalo":{"util":20,"sab":30,"dom":60},"atualizado":"dez/2026"},{"cod":"R09","bairro":"Brasil","regiao":"Zona Oeste","passa":["Av. Juracy Magalhães","Posto de Saúde do Brasil","Centro"],"ruas":["Rua Brasil","Av. Juracy Magalhães","Posto de Saúde do Brasil","Rua Francisco Santos","Praça Tancredo Neves","Centro"],"ini":5,"fim":23,"intervalo":{"util":15,"sab":25,"dom":50},"atualizado":"dez/2026"},{"cod":"D33","bairro":"Candeias","regiao":"Zona Oeste","passa":["Av. Olívia Flores","Shopping Boulevard","Centro"],"ruas":["Rua das Palmeiras","Av. Olívia Flores","Shopping Boulevard","Av. Régis Pacheco","Rua Siqueira Campos","Centro"],"ini":5.5,"fim":22,"intervalo":{"util":20,"sab":30,"dom":60},"atualizado":"dez/2026"},{"cod":"S01","bairro":"Hospital Municipal","regiao":"Linha Saúde","passa":["Terminal Central","Hospital Municipal","UPA"],"ruas":["Terminal Central","Av. Lauro de Freitas","Rua da UPA","Hospital Municipal"],"ini":6,"fim":20,"intervalo":{"util":30,"sab":40,"dom":60},"atualizado":"dez/2026"},{"cod":"V12","bairro":"Cercadinho (distrito)","regiao":"Distritos","passa":["BR-116","Entroncamento do Cercadinho","Terminal Central"],"ruas":["Povoado Cercadinho","BR-116","Entroncamento do Cercadinho","Av. Brumado","Terminal Central"],"ini":6,"fim":18,"intervalo":{"util":60,"sab":90,"dom":120},"atualizado":"dez/2026"}]</script>
   </main>
 
   <footer class="site-footer">
@@ -157,14 +161,14 @@
       <section aria-labelledby="f-atend"><h2 id="f-atend">Atendimento</h2>
         <p>Segunda a sexta, das 8h às 17h<br><a href="tel:+557734248500">(77) 3424-8500</a></p></section>
       <section aria-labelledby="f-acess"><h2 id="f-acess">Acessibilidade</h2>
-        <ul><li><a href="#">Declaração de acessibilidade</a></li><li><a href="#">Mapa do site</a></li></ul></section>
+        <ul><li><a href="acessibilidade.html">Declaração de acessibilidade</a></li><li><a href="mapa-do-site.html">Mapa do site</a></li></ul></section>
       <section aria-labelledby="f-redes"><h2 id="f-redes">Redes sociais</h2>
-        <ul><li><a href="#" aria-label="Instagram da Prefeitura de Vitória da Conquista">Instagram</a></li><li><a href="#" aria-label="Facebook da Prefeitura de Vitória da Conquista">Facebook</a></li></ul></section>
+        <ul><li><a href="em-breve.html?s=Instagram" aria-label="Instagram da Prefeitura de Vitória da Conquista">Instagram</a></li><li><a href="em-breve.html?s=Facebook" aria-label="Facebook da Prefeitura de Vitória da Conquista">Facebook</a></li></ul></section>
     </div>
     <div class="container"><p class="nota-rodape">Protótipo acadêmico — pós-graduação em Desenvolvimento Web. Não é o site oficial da Prefeitura.</p></div>
   </footer>
-  <script src="js/dados-linhas.js"></script>
   <script src="js/main.js"></script>
   <script src="js/horarios.js"></script>
 </body>
 </html>
+

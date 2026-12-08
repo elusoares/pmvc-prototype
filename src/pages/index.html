@@ -1,0 +1,47 @@
+<!--meta {"title":"Portal de Serviços","description":"Protótipo acadêmico de redesign acessível do portal da Prefeitura de Vitória da Conquista, centrado nos serviços ao cidadão.","nav":"inicio","scripts":["busca.js"]} -->
+{{> head}}
+{{> header}}
+
+  <main id="conteudo">
+    <section class="hero" aria-labelledby="titulo-principal">
+      <div class="container">
+        <h1 id="titulo-principal">Portal de Serviços de Vitória da Conquista</h1>
+        <p>Encontre o que você precisa sem saber qual secretaria cuida do assunto.</p>
+        <form class="busca" id="form-busca" role="search" novalidate>
+          <label for="q">O que você precisa hoje?</label>
+          <div class="linha">
+            <div class="campo-busca">
+              <input type="search" id="q" name="q" placeholder="Ex.: horário de ônibus, IPTU, exames" autocomplete="off"
+                role="combobox" aria-expanded="false" aria-controls="sugestoes" aria-autocomplete="list" aria-describedby="erro-busca">
+              <ul class="sugestoes" id="sugestoes" role="listbox" aria-label="Sugestões" hidden></ul>
+            </div>
+            <button type="submit" class="btn">Buscar</button>
+          </div>
+          <p class="msg-erro" id="erro-busca" role="alert" hidden>Digite uma palavra-chave ou escolha um serviço abaixo.</p>
+          <p class="sr-only" id="sug-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+
+    <section class="secao" id="servicos" aria-labelledby="titulo-servicos">
+      <div class="container">
+        <h2 id="titulo-servicos">Serviços mais acessados</h2>
+        <ul class="grade-servicos">
+          {{cards_servicos}}
+        </ul>
+      </div>
+    </section>
+
+    <section class="secao alt" id="noticias" aria-labelledby="titulo-noticias">
+      <div class="container">
+        <h2 id="titulo-noticias">Notícias da Prefeitura</h2>
+        <ul class="grade-noticias">
+          {{cards_noticias_home}}
+        </ul>
+        <a class="btn-link" href="noticias.html">Ver todas as notícias</a>
+      </div>
+    </section>
+    <script type="application/json" id="dados-busca">{{dados_busca}}</script>
+  </main>
+
+{{> footer}}

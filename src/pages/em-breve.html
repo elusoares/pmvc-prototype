@@ -1,0 +1,23 @@
+<!--meta {"title":"Em breve","description":"Esta área ainda não faz parte do protótipo acadêmico.","nav":"","scripts":["em-breve.js"]} -->
+{{> head}}
+{{> header}}
+
+  <main id="conteudo">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Você está em">
+        <ol>
+          <li><a href="index.html">Início</a></li>
+          <li id="bc-servicos" hidden><a href="servicos.html">Serviços</a></li>
+          <li><span aria-current="page" id="bc-nome">Em breve</span></li>
+        </ol>
+      </nav>
+      <div class="pagina-topo">
+        <h1 id="titulo-pagina">Esta área ainda não faz parte do protótipo</h1>
+        <p>Você tentou acessar <strong id="nome-area">uma área do portal</strong>. O redesign acadêmico cobre a página inicial, os horários de ônibus e as notícias.</p>
+        <p><a class="btn-link" href="index.html">Voltar para o início</a> <a class="btn-link" href="horarios.html">Consultar horários de ônibus</a></p>
+      </div>
+    </div>
+    <script type="application/json" id="mapa-servicos">{{mapa_servicos}}</script>
+  </main>
+
+{{> footer}}

@@ -1,0 +1,17 @@
+[
+  { "cod": "R06", "bairro": "Senhorinha Cairo", "regiao": "Zona Leste", "passa": ["Av. Brumado", "Posto de Saúde Senhorinha Cairo", "Terminal Central"],
+    "ruas": ["Rua Senhorinha Cairo", "Av. Brumado", "Rua Gerson Sales", "Praça do Posto de Saúde", "Av. Lauro de Freitas", "Terminal Central"],
+    "ini": 5.5, "fim": 22.5, "intervalo": { "util": 20, "sab": 30, "dom": 60 }, "atualizado": "dez/2026" },
+  { "cod": "R09", "bairro": "Brasil", "regiao": "Zona Oeste", "passa": ["Av. Juracy Magalhães", "Posto de Saúde do Brasil", "Centro"],
+    "ruas": ["Rua Brasil", "Av. Juracy Magalhães", "Posto de Saúde do Brasil", "Rua Francisco Santos", "Praça Tancredo Neves", "Centro"],
+    "ini": 5, "fim": 23, "intervalo": { "util": 15, "sab": 25, "dom": 50 }, "atualizado": "dez/2026" },
+  { "cod": "D33", "bairro": "Candeias", "regiao": "Zona Oeste", "passa": ["Av. Olívia Flores", "Shopping Boulevard", "Centro"],
+    "ruas": ["Rua das Palmeiras", "Av. Olívia Flores", "Shopping Boulevard", "Av. Régis Pacheco", "Rua Siqueira Campos", "Centro"],
+    "ini": 5.5, "fim": 22, "intervalo": { "util": 20, "sab": 30, "dom": 60 }, "atualizado": "dez/2026" },
+  { "cod": "S01", "bairro": "Hospital Municipal", "regiao": "Linha Saúde", "passa": ["Terminal Central", "Hospital Municipal", "UPA"],
+    "ruas": ["Terminal Central", "Av. Lauro de Freitas", "Rua da UPA", "Hospital Municipal"],
+    "ini": 6, "fim": 20, "intervalo": { "util": 30, "sab": 40, "dom": 60 }, "atualizado": "dez/2026" },
+  { "cod": "V12", "bairro": "Cercadinho (distrito)", "regiao": "Distritos", "passa": ["BR-116", "Entroncamento do Cercadinho", "Terminal Central"],
+    "ruas": ["Povoado Cercadinho", "BR-116", "Entroncamento do Cercadinho", "Av. Brumado", "Terminal Central"],
+    "ini": 6, "fim": 18, "intervalo": { "util": 60, "sab": 90, "dom": 120 }, "atualizado": "dez/2026" }
+]

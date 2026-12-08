@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Portal de Serviços — Prefeitura de Vitória da Conquista (protótipo)</title>
+  <meta name="description" content="Protótipo acadêmico de redesign acessível do portal da Prefeitura de Vitória da Conquista, centrado nos serviços ao cidadão.">
+  <meta name="theme-color" content="#0b4f8a">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <a class="skip-link" href="#conteudo">Ir para o conteúdo principal</a>
+
+  <div class="barra-util" role="region" aria-label="Contato e ajustes de leitura">
+    <div class="container">
+      <div class="grupo">
+        <a href="tel:+557734248500">(77) 3424-8500</a>
+        <span class="so-desktop">· <a href="tel:156">Ouvidoria 156</a></span>
+      </div>
+      <div class="grupo" role="group" aria-label="Ajustes de leitura">
+        <button type="button" class="btn-util" id="fonte-menos">A−<span class="sr-only"> diminuir tamanho do texto</span></button>
+        <button type="button" class="btn-util" id="fonte-mais">A+<span class="sr-only"> aumentar tamanho do texto</span></button>
+        <button type="button" class="btn-util" id="btn-contraste" aria-pressed="false">Alto contraste</button>
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container">
+      <a class="marca" href="index.html">
+        <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true" focusable="false"><rect width="44" height="44" rx="10" fill="#0b4f8a"/><path d="M22 8l12 6v9c0 7-5 11-12 13C15 34 10 30 10 23v-9z" fill="#fff"/></svg>
+        <span>Prefeitura de Vitória da Conquista<small>Portal de serviços ao cidadão</small></span>
+      </a>
+      <button type="button" class="btn-menu" id="btn-menu" aria-expanded="false" aria-controls="nav-principal"><span aria-hidden="true">☰</span> Menu</button>
+      <nav class="nav-principal" id="nav-principal" aria-label="Principal">
+        <ul class="nav-lista">
+          <li><a href="index.html" aria-current="page">Início</a></li>
+          <li>
+            <button type="button" aria-expanded="false" aria-controls="painel-servicos">Serviços <span class="seta" aria-hidden="true">▾</span></button>
+            <div class="painel" id="painel-servicos" hidden>
+              <h2>Transporte</h2><ul><li><a href="horarios.html">Horários de ônibus</a></li></ul>
+              <h2>Tributos</h2><ul><li><a href="em-breve.html?s=IPTU%20e%20tributos">IPTU e tributos</a></li><li><a href="em-breve.html?s=Nota%20Fiscal%20Eletr%C3%B4nica">Nota Fiscal Eletrônica</a></li></ul>
+              <h2>Saúde</h2><ul><li><a href="em-breve.html?s=Sa%C3%BAde%20e%20marca%C3%A7%C3%A3o">Saúde e marcação</a></li></ul>
+              <h2>Cidadania</h2><ul><li><a href="em-breve.html?s=Portal%20da%20Transpar%C3%AAncia">Portal da Transparência</a></li><li><a href="em-breve.html?s=Concursos%20e%20sele%C3%A7%C3%B5es">Concursos e seleções</a></li></ul>
+            </div>
+          </li>
+          <li><a href="noticias.html">Notícias</a></li>
+          <li>
+            <button type="button" aria-expanded="false" aria-controls="painel-prefeitura">A Prefeitura <span class="seta" aria-hidden="true">▾</span></button>
+            <div class="painel" id="painel-prefeitura" hidden>
+              <ul>
+                <li><a href="em-breve.html?s=Prefeito%20e%20vice">Prefeito e vice</a></li>
+                <li><a href="em-breve.html?s=Secretarias">Secretarias</a></li>
+                <li><a href="em-breve.html?s=Conselhos%20municipais">Conselhos municipais</a></li>
+              </ul>
+            </div>
+          </li>
+          <li><a href="em-breve.html?s=Transpar%C3%AAncia">Transparência</a></li>
+          <li><a href="em-breve.html?s=A%20Cidade">A Cidade</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+
+  <main id="conteudo">
+    <section class="hero" aria-labelledby="titulo-principal">
+      <div class="container">
+        <h1 id="titulo-principal">Portal de Serviços de Vitória da Conquista</h1>
+        <p>Encontre o que você precisa sem saber qual secretaria cuida do assunto.</p>
+        <form class="busca" id="form-busca" role="search" novalidate>
+          <label for="q">O que você precisa hoje?</label>
+          <div class="linha">
+            <div class="campo-busca">
+              <input type="search" id="q" name="q" placeholder="Ex.: horário de ônibus, IPTU, exames" autocomplete="off"
+                role="combobox" aria-expanded="false" aria-controls="sugestoes" aria-autocomplete="list" aria-describedby="erro-busca">
+              <ul class="sugestoes" id="sugestoes" role="listbox" aria-label="Sugestões" hidden></ul>
+            </div>
+            <button type="submit" class="btn">Buscar</button>
+          </div>
+          <p class="msg-erro" id="erro-busca" role="alert" hidden>Digite uma palavra-chave ou escolha um serviço abaixo.</p>
+          <p class="sr-only" id="sug-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+
+    <section class="secao" id="servicos" aria-labelledby="titulo-servicos">
+      <div class="container">
+        <h2 id="titulo-servicos">Serviços mais acessados</h2>
+        <ul class="grade-servicos">
+          <li class="card"><a href="horarios.html"><span class="ico" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" focusable="false"><rect x="3" y="4" width="18" height="13" rx="3"/><path d="M3 11h18M7 20v-3M17 20v-3"/></svg></span><strong>Horários de ônibus</strong><p>Consulte por linha, bairro ou ponto de referência.</p></a></li>
+          <li class="card"><a href="em-breve.html?s=IPTU%20e%20tributos"><span class="ico" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" focusable="false"><path d="M3 11l9-7 9 7v9H3z"/></svg></span><strong>IPTU e tributos</strong><p>Emitir guias e consultar débitos.</p></a></li>
+          <li class="card"><a href="em-breve.html?s=Sa%C3%BAde%20e%20marca%C3%A7%C3%A3o"><span class="ico" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" focusable="false"><path d="M12 5v14M5 12h14"/></svg></span><strong>Saúde e marcação</strong><p>Consultas, exames e unidades de saúde.</p></a></li>
+          <li class="card"><a href="em-breve.html?s=Nota%20Fiscal%20Eletr%C3%B4nica"><span class="ico" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" focusable="false"><path d="M6 3h9l4 4v14H6zM9 12h7M9 16h7"/></svg></span><strong>Nota Fiscal Eletrônica</strong><p>Emissão e consulta de notas.</p></a></li>
+          <li class="card"><a href="em-breve.html?s=Portal%20da%20Transpar%C3%AAncia"><span class="ico" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" focusable="false"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/></svg></span><strong>Portal da Transparência</strong><p>Gastos, contratos e salários.</p></a></li>
+          <li class="card"><a href="em-breve.html?s=Concursos%20e%20sele%C3%A7%C3%B5es"><span class="ico" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" focusable="false"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg></span><strong>Concursos e seleções</strong><p>Editais abertos e resultados.</p></a></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="secao alt" id="noticias" aria-labelledby="titulo-noticias">
+      <div class="container">
+        <h2 id="titulo-noticias">Notícias da Prefeitura</h2>
+        <ul class="grade-noticias">
+          <li class="noticia"><img src="img/noticia-1.svg" width="640" height="360" alt="Ilustração em azul representando obra de drenagem" loading="lazy"><div class="corpo"><span class="tag">Infraestrutura</span> <time class="meta" datetime="2026-12-05">· 05/12/2026</time><h3><a href="noticia-1.html">Obras de drenagem avançam no bairro Candeias</a></h3></div></li>
+          <li class="noticia"><img src="img/noticia-2.svg" width="640" height="360" alt="Ilustração em verde representando campanha de vacinação" loading="lazy"><div class="corpo"><span class="tag">Saúde</span> <time class="meta" datetime="2026-12-03">· 03/12/2026</time><h3><a href="noticia-2.html">Unidades de saúde ampliam horário de vacinação</a></h3></div></li>
+          <li class="noticia"><img src="img/noticia-3.svg" width="640" height="360" alt="Ilustração em marrom representando evento cultural" loading="lazy"><div class="corpo"><span class="tag">Cultura</span> <time class="meta" datetime="2026-12-01">· 01/12/2026</time><h3><a href="noticia-3.html">Programação cultural de fim de ano é divulgada</a></h3></div></li>
+        </ul>
+        <a class="btn-link" href="noticias.html">Ver todas as notícias</a>
+      </div>
+    </section>
+    <script type="application/json" id="dados-busca">[{"t":"Horários de ônibus","tipo":"Serviço","u":"horarios.html","k":"onibus linha bairro itinerario transporte horario coletivo"},{"t":"IPTU e tributos","tipo":"Serviço","u":"em-breve.html?s=IPTU%20e%20tributos","k":"iptu imposto guia debito tributo taxa"},{"t":"Saúde e marcação","tipo":"Serviço","u":"em-breve.html?s=Sa%C3%BAde%20e%20marca%C3%A7%C3%A3o","k":"saude consulta exame posto unidade marcacao vacina"},{"t":"Nota Fiscal Eletrônica","tipo":"Serviço","u":"em-breve.html?s=Nota%20Fiscal%20Eletr%C3%B4nica","k":"nota fiscal nfe iss emissao"},{"t":"Portal da Transparência","tipo":"Serviço","u":"em-breve.html?s=Portal%20da%20Transpar%C3%AAncia","k":"transparencia gastos contrato salario licitacao"},{"t":"Concursos e seleções","tipo":"Serviço","u":"em-breve.html?s=Concursos%20e%20sele%C3%A7%C3%B5es","k":"concurso selecao edital vaga emprego resultado"},{"t":"Linha R06 — Senhorinha Cairo","tipo":"Linha de ônibus","u":"horarios.html#linha=R06","k":"Senhorinha Cairo Zona Leste Av. Brumado Posto de Saúde Senhorinha Cairo Terminal Central"},{"t":"Linha R09 — Brasil","tipo":"Linha de ônibus","u":"horarios.html#linha=R09","k":"Brasil Zona Oeste Av. Juracy Magalhães Posto de Saúde do Brasil Centro"},{"t":"Linha D33 — Candeias","tipo":"Linha de ônibus","u":"horarios.html#linha=D33","k":"Candeias Zona Oeste Av. Olívia Flores Shopping Boulevard Centro"},{"t":"Linha S01 — Hospital Municipal","tipo":"Linha de ônibus","u":"horarios.html#linha=S01","k":"Hospital Municipal Linha Saúde Terminal Central Hospital Municipal UPA"},{"t":"Linha V12 — Cercadinho (distrito)","tipo":"Linha de ônibus","u":"horarios.html#linha=V12","k":"Cercadinho (distrito) Distritos BR-116 Entroncamento do Cercadinho Terminal Central"},{"t":"Obras de drenagem avançam no bairro Candeias","tipo":"Notícia","u":"noticia-1.html","k":"Infraestrutura"},{"t":"Unidades de saúde ampliam horário de vacinação","tipo":"Notícia","u":"noticia-2.html","k":"Saúde"},{"t":"Programação cultural de fim de ano é divulgada","tipo":"Notícia","u":"noticia-3.html","k":"Cultura"},{"t":"Linha R09 recebe novos horários aos sábados","tipo":"Notícia","u":"noticia-4.html","k":"Transporte"},{"t":"Matrículas da rede municipal abrem em janeiro","tipo":"Notícia","u":"noticia-5.html","k":"Educação"},{"t":"Mutirão de limpeza reúne moradores no Brasil","tipo":"Notícia","u":"noticia-6.html","k":"Meio ambiente"},{"t":"Prazo para pagar o IPTU com desconto é prorrogado","tipo":"Notícia","u":"noticia-7.html","k":"Tributos"},{"t":"Nova unidade de saúde será inaugurada no Candeias","tipo":"Notícia","u":"noticia-8.html","k":"Saúde"},{"t":"Biblioteca municipal estende horário de funcionamento","tipo":"Notícia","u":"noticia-9.html","k":"Cultura"}]</script>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container colunas">
+      <section aria-labelledby="f-atend"><h2 id="f-atend">Atendimento</h2>
+        <p>Segunda a sexta, das 8h às 17h<br><a href="tel:+557734248500">(77) 3424-8500</a></p></section>
+      <section aria-labelledby="f-acess"><h2 id="f-acess">Acessibilidade</h2>
+        <ul><li><a href="acessibilidade.html">Declaração de acessibilidade</a></li><li><a href="mapa-do-site.html">Mapa do site</a></li></ul></section>
+      <section aria-labelledby="f-redes"><h2 id="f-redes">Redes sociais</h2>
+        <ul><li><a href="em-breve.html?s=Instagram" aria-label="Instagram da Prefeitura de Vitória da Conquista">Instagram</a></li><li><a href="em-breve.html?s=Facebook" aria-label="Facebook da Prefeitura de Vitória da Conquista">Facebook</a></li></ul></section>
+    </div>
+    <div class="container"><p class="nota-rodape">Protótipo acadêmico — pós-graduação em Desenvolvimento Web. Não é o site oficial da Prefeitura.</p></div>
+  </footer>
+  <script src="js/main.js"></script>
+  <script src="js/busca.js"></script>
+</body>
+</html>
+

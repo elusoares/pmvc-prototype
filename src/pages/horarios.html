@@ -1,0 +1,96 @@
+<!--meta {"title":"Horários e Itinerários de Ônibus","description":"Consulte horários de saída e itinerários das linhas de ônibus por número, bairro ou ponto de referência.","nav":"","scripts":["horarios.js"]} -->
+{{> head}}
+{{> header}}
+
+  <main id="conteudo">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Você está em">
+        <ol>
+          <li><a href="index.html">Início</a></li>
+          <li><a href="servicos.html">Serviços</a></li>
+          <li><a href="servicos.html#transporte">Transporte</a></li>
+          <li><span aria-current="page">Horários de Ônibus</span></li>
+        </ol>
+      </nav>
+
+      <div class="pagina-topo">
+        <h1 id="titulo-pagina" tabindex="-1">Horários e Itinerários de Ônibus</h1>
+      </div>
+
+      <p id="estado" role="status" class="aviso">Carregando linhas…</p>
+      <noscript><p class="aviso">Esta consulta precisa de JavaScript. Para informações sobre horários, ligue para <a href="tel:+557734248500">(77) 3424-8500</a>.</p></noscript>
+
+      <!-- VISTA 1: lista de linhas -->
+      <div id="vista-lista" hidden>
+        <p>Consulte os horários de saída por número da linha, bairro ou ponto de referência.</p>
+
+        <div class="filtro">
+          <div class="campo">
+            <label for="busca-linha">Número da linha, bairro ou ponto de referência</label>
+            <input type="search" id="busca-linha" placeholder="Ex.: R09, Brasil, Centro, posto de saúde" autocomplete="off" aria-describedby="contagem">
+            <button type="button" class="limpar" id="limpar" aria-label="Limpar busca" hidden>×</button>
+          </div>
+          <div class="chips" role="group" aria-label="Filtrar por região">
+            <button type="button" class="chip" data-regiao="todas" aria-pressed="true">Todas as linhas</button>
+            <button type="button" class="chip" data-regiao="Zona Oeste" aria-pressed="false">Zona Oeste</button>
+            <button type="button" class="chip" data-regiao="Zona Leste" aria-pressed="false">Zona Leste</button>
+            <button type="button" class="chip" data-regiao="Distritos" aria-pressed="false">Distritos</button>
+            <button type="button" class="chip" data-regiao="Linha Saúde" aria-pressed="false">Linha Saúde</button>
+          </div>
+        </div>
+
+        <h2 class="sr-only">Linhas disponíveis</h2>
+        <p class="contagem" id="contagem" role="status"></p>
+        <ul class="lista-linhas" id="lista-linhas"></ul>
+        <p class="aviso">Dados de linhas e horários fictícios, criados apenas para este protótipo acadêmico.</p>
+      </div>
+
+      <!-- VISTA 2: detalhe da linha -->
+      <section class="detalhe" id="detalhe" aria-labelledby="det-titulo" hidden>
+        <div class="detalhe-topo">
+          <button type="button" class="btn btn-sec" id="voltar">← Voltar para todas as linhas</button>
+        </div>
+        <h2 id="det-titulo" tabindex="-1"></h2>
+        <p class="meta" id="det-meta"></p>
+
+        <fieldset>
+          <legend>Dia da semana</legend>
+          <div class="segmento">
+            <input type="radio" name="dia" id="dia-util" value="util"><label for="dia-util">Dias úteis</label>
+            <input type="radio" name="dia" id="dia-sab" value="sab"><label for="dia-sab">Sábado</label>
+            <input type="radio" name="dia" id="dia-dom" value="dom"><label for="dia-dom">Domingo e feriados</label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Sentido da viagem</legend>
+          <div class="segmento">
+            <input type="radio" name="sentido" id="sent-ida" value="ida" checked><label for="sent-ida" id="rot-ida"></label>
+            <input type="radio" name="sentido" id="sent-volta" value="volta"><label for="sent-volta" id="rot-volta"></label>
+          </div>
+        </fieldset>
+
+        <p id="resumo-prox" class="aviso" role="status"></p>
+
+        <div class="tabela-wrap">
+          <table>
+            <caption id="cap-tabela"></caption>
+            <thead><tr><th scope="col">Período</th><th scope="col">Horários de saída</th></tr></thead>
+            <tbody id="corpo-tabela"></tbody>
+          </table>
+        </div>
+
+        <details id="det-itinerario">
+          <summary>Ver ruas e pontos por onde o ônibus passa</summary>
+          <ol id="itinerario"></ol>
+        </details>
+
+        <div class="rodape-detalhe">
+          <button type="button" class="btn btn-sec" id="imprimir">Imprimir tabela de horários</button>
+        </div>
+      </section>
+    </div>
+    <script type="application/json" id="dados-linhas">{{dados_linhas}}</script>
+  </main>
+
+{{> footer}}

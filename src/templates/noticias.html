@@ -1,0 +1,26 @@
+<!--meta {"title":"Notícias","description":"Notícias e comunicados da Prefeitura de Vitória da Conquista (conteúdo fictício do protótipo).","nav":"noticias","scripts":[]} -->
+{{> head}}
+{{> header}}
+
+  <main id="conteudo">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Você está em">
+        <ol>
+          <li><a href="index.html">Início</a></li>
+          <li><span aria-current="page">Notícias</span></li>
+        </ol>
+      </nav>
+      <div class="pagina-topo">
+        <h1>Notícias da Prefeitura</h1>
+        <p class="meta">Página {{pagina}} de {{total}}</p>
+      </div>
+      <ul class="grade-noticias">
+          {{itens}}
+      </ul>
+      <nav class="paginacao" aria-label="Paginação das notícias">
+        {{paginacao}}
+      </nav>
+    </div>
+  </main>
+
+{{> footer}}

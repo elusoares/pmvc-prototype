@@ -1,0 +1,24 @@
+<!--meta {"title":"Notícia","description":"","nav":"noticias","scripts":[]} -->
+{{> head}}
+{{> header}}
+
+  <main id="conteudo">
+    <div class="container texto-longo">
+      <nav class="breadcrumb" aria-label="Você está em">
+        <ol>
+          <li><a href="index.html">Início</a></li>
+          <li><a href="noticias.html">Notícias</a></li>
+          <li><span aria-current="page">{{n_titulo}}</span></li>
+        </ol>
+      </nav>
+      <article>
+        <p><span class="tag">{{n_cat}}</span> <time class="meta" datetime="{{n_iso}}">· {{n_data}}</time></p>
+        <h1>{{n_titulo}}</h1>
+        <img class="img-noticia" src="img/noticia-{{n_img}}.svg" width="640" height="360" alt="{{n_alt}}">
+        {{n_corpo}}
+      </article>
+      <p><a class="btn-link" href="noticias.html">← Todas as notícias</a></p>
+    </div>
+  </main>
+
+{{> footer}}
