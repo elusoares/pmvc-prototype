@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Horários e Itinerários de Ônibus — Prefeitura de Vitória da Conquista (protótipo)</title>
+  <meta name="description" content="Consulte horários de saída e itinerários das linhas de ônibus por número, bairro ou ponto de referência.">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Ir para o conteúdo principal</a>
+
+  <div class="barra-util">
+    <div class="container">
+      <div class="grupo">
+        <a href="tel:+557734248500">(77) 3424-8500</a>
+        <span class="so-desktop">· <a href="tel:156">Ouvidoria 156</a></span>
+      </div>
+      <div class="grupo" role="group" aria-label="Ajustes de leitura">
+        <button type="button" class="btn-util" id="fonte-menos" aria-label="Diminuir tamanho do texto">A−</button>
+        <button type="button" class="btn-util" id="fonte-mais" aria-label="Aumentar tamanho do texto">A+</button>
+        <button type="button" class="btn-util" id="btn-contraste" aria-pressed="false">Alto contraste</button>
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container">
+      <a class="marca" href="index.html">
+        <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true" focusable="false"><rect width="44" height="44" rx="10" fill="#0b4f8a"/><path d="M22 8l12 6v9c0 7-5 11-12 13C15 34 10 30 10 23v-9z" fill="#fff"/></svg>
+        <span>Prefeitura de Vitória da Conquista<small>Portal de serviços ao cidadão</small></span>
+      </a>
+      <button type="button" class="btn-menu" id="btn-menu" aria-expanded="false" aria-controls="nav-principal">☰ Menu</button>
+      <nav class="nav-principal" id="nav-principal" aria-label="Principal">
+        <ul class="nav-lista">
+          <li><a href="index.html">Início</a></li>
+          <li>
+            <button type="button" aria-expanded="false" aria-controls="painel-servicos">Serviços <span class="seta" aria-hidden="true">▾</span></button>
+            <div class="painel" id="painel-servicos" hidden>
+              <h2>Mais procurados</h2>
+              <ul>
+                <li><a href="horarios.html" aria-current="page">Horários de ônibus</a></li>
+                <li><a href="index.html#servicos">IPTU e tributos</a></li>
+                <li><a href="index.html#servicos">Saúde e marcação</a></li>
+                <li><a href="index.html#servicos">Nota Fiscal Eletrônica</a></li>
+              </ul>
+            </div>
+          </li>
+          <li><a href="index.html#noticias">Notícias</a></li>
+          <li>
+            <button type="button" aria-expanded="false" aria-controls="painel-prefeitura">A Prefeitura <span class="seta" aria-hidden="true">▾</span></button>
+            <div class="painel" id="painel-prefeitura" hidden>
+              <ul>
+                <li><a href="#">Prefeito e vice</a></li>
+                <li><a href="#">Secretarias</a></li>
+                <li><a href="#">Conselhos municipais</a></li>
+              </ul>
+            </div>
+          </li>
+          <li><a href="#">Transparência</a></li>
+          <li><a href="#">A Cidade</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Você está em">
+        <ol>
+          <li><a href="index.html">Início</a></li>
+          <li><a href="index.html#servicos">Serviços</a></li>
+          <li><a href="#">Transporte</a></li>
+          <li><span aria-current="page">Horários de Ônibus</span></li>
+        </ol>
+      </nav>
+
+      <!-- VISTA 1: lista de linhas -->
+      <div id="vista-lista">
+        <div class="pagina-topo">
+          <h1 id="titulo-pagina">Horários e Itinerários de Ônibus</h1>
+          <p>Consulte os horários de saída por número da linha, bairro ou ponto de referência.</p>
+        </div>
+
+        <div class="filtro">
+          <div class="campo">
+            <label for="busca-linha">Número da linha, bairro ou ponto de referência</label>
+            <input type="search" id="busca-linha" placeholder="Ex.: R09, Brasil, Centro, posto de saúde" autocomplete="off" aria-describedby="contagem">
+            <button type="button" class="limpar" id="limpar" aria-label="Limpar busca" hidden>×</button>
+          </div>
+          <div class="chips" role="group" aria-label="Filtrar por região">
+            <button type="button" class="chip" data-regiao="todas" aria-pressed="true">Todas as linhas</button>
+            <button type="button" class="chip" data-regiao="Zona Oeste" aria-pressed="false">Zona Oeste</button>
+            <button type="button" class="chip" data-regiao="Zona Leste" aria-pressed="false">Zona Leste</button>
+            <button type="button" class="chip" data-regiao="Distritos" aria-pressed="false">Distritos</button>
+            <button type="button" class="chip" data-regiao="Linha Saúde" aria-pressed="false">Linha Saúde</button>
+          </div>
+        </div>
+
+        <h2 class="sr-only">Linhas disponíveis</h2>
+        <p class="contagem" id="contagem" aria-live="polite"></p>
+        <ul class="lista-linhas" id="lista-linhas"></ul>
+        <p class="aviso">Dados de linhas e horários fictícios, criados apenas para este protótipo acadêmico.</p>
+      </div>
+
+      <!-- VISTA 2: detalhe da linha -->
+      <section class="detalhe" id="detalhe" aria-labelledby="det-titulo" hidden>
+        <div class="detalhe-topo">
+          <button type="button" class="btn btn-sec" id="voltar">← Voltar para todas as linhas</button>
+        </div>
+        <h2 id="det-titulo" tabindex="-1"></h2>
+        <p class="meta" id="det-meta"></p>
+
+        <fieldset>
+          <legend>Dia da semana</legend>
+          <div class="segmento">
+            <input type="radio" name="dia" id="dia-util" value="util"><label for="dia-util">Dias úteis</label>
+            <input type="radio" name="dia" id="dia-sab" value="sab"><label for="dia-sab">Sábado</label>
+            <input type="radio" name="dia" id="dia-dom" value="dom"><label for="dia-dom">Domingo e feriados</label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Sentido da viagem</legend>
+          <div class="segmento">
+            <input type="radio" name="sentido" id="sent-ida" value="ida" checked><label for="sent-ida" id="rot-ida"></label>
+            <input type="radio" name="sentido" id="sent-volta" value="volta"><label for="sent-volta" id="rot-volta"></label>
+          </div>
+        </fieldset>
+
+        <div aria-live="polite" id="resumo-prox" class="aviso"></div>
+
+        <div class="tabela-wrap">
+          <table>
+            <caption id="cap-tabela"></caption>
+            <thead><tr><th scope="col">Período</th><th scope="col">Horários de saída</th></tr></thead>
+            <tbody id="corpo-tabela"></tbody>
+          </table>
+        </div>
+
+        <details>
+          <summary>Ver ruas e pontos por onde o ônibus passa</summary>
+          <ol id="itinerario"></ol>
+        </details>
+
+        <div class="rodape-detalhe">
+          <a class="btn-link" href="#" id="link-pdf">Baixar tabela completa (PDF, 420 KB)</a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container colunas">
+      <section aria-labelledby="f-atend"><h2 id="f-atend">Atendimento</h2>
+        <p>Segunda a sexta, das 8h às 17h<br><a href="tel:+557734248500">(77) 3424-8500</a></p></section>
+      <section aria-labelledby="f-acess"><h2 id="f-acess">Acessibilidade</h2>
+        <ul><li><a href="#">Declaração de acessibilidade</a></li><li><a href="#">Mapa do site</a></li></ul></section>
+      <section aria-labelledby="f-redes"><h2 id="f-redes">Redes sociais</h2>
+        <ul><li><a href="#" aria-label="Instagram da Prefeitura de Vitória da Conquista">Instagram</a></li><li><a href="#" aria-label="Facebook da Prefeitura de Vitória da Conquista">Facebook</a></li></ul></section>
+    </div>
+    <div class="container"><p class="meta" style="color:#fff">Protótipo acadêmico — pós-graduação em Desenvolvimento Web. Não é o site oficial da Prefeitura.</p></div>
+  </footer>
+  <script src="js/main.js"></script>
+  <script src="js/horarios.js"></script>
+</body>
+</html>
