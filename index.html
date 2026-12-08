@@ -11,15 +11,15 @@
 <body>
   <a class="skip-link" href="#conteudo">Ir para o conteúdo principal</a>
 
-  <div class="barra-util">
+  <div class="barra-util" role="region" aria-label="Contato e ajustes de leitura">
     <div class="container">
       <div class="grupo">
         <a href="tel:+557734248500">(77) 3424-8500</a>
         <span class="so-desktop">· <a href="tel:156">Ouvidoria 156</a></span>
       </div>
       <div class="grupo" role="group" aria-label="Ajustes de leitura">
-        <button type="button" class="btn-util" id="fonte-menos" aria-label="Diminuir tamanho do texto">A−</button>
-        <button type="button" class="btn-util" id="fonte-mais" aria-label="Aumentar tamanho do texto">A+</button>
+        <button type="button" class="btn-util" id="fonte-menos">A−<span class="sr-only"> diminuir tamanho do texto</span></button>
+        <button type="button" class="btn-util" id="fonte-mais">A+<span class="sr-only"> aumentar tamanho do texto</span></button>
         <button type="button" class="btn-util" id="btn-contraste" aria-pressed="false">Alto contraste</button>
       </div>
     </div>
@@ -31,7 +31,7 @@
         <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true" focusable="false"><rect width="44" height="44" rx="10" fill="#0b4f8a"/><path d="M22 8l12 6v9c0 7-5 11-12 13C15 34 10 30 10 23v-9z" fill="#fff"/></svg>
         <span>Prefeitura de Vitória da Conquista<small>Portal de serviços ao cidadão</small></span>
       </a>
-      <button type="button" class="btn-menu" id="btn-menu" aria-expanded="false" aria-controls="nav-principal">☰ Menu</button>
+      <button type="button" class="btn-menu" id="btn-menu" aria-expanded="false" aria-controls="nav-principal"><span aria-hidden="true">☰</span> Menu</button>
       <nav class="nav-principal" id="nav-principal" aria-label="Principal">
         <ul class="nav-lista">
           <li><a href="index.html" aria-current="page">Início</a></li>
@@ -102,17 +102,17 @@
           <li class="noticia">
             <img src="img/noticia-1.svg" width="640" height="360" alt="Ilustração em azul representando uma ação de zeladoria urbana" loading="lazy">
             <div class="corpo"><span class="tag">Infraestrutura</span> <span class="meta">· 05/12/2026</span>
-            <h3>Obras de drenagem avançam no bairro Candeias</h3></div>
+            <h3><a href="#">Obras de drenagem avançam no bairro Candeias</a></h3></div>
           </li>
           <li class="noticia">
             <img src="img/noticia-2.svg" width="640" height="360" alt="Ilustração em verde representando campanha de saúde" loading="lazy">
             <div class="corpo"><span class="tag">Saúde</span> <span class="meta">· 03/12/2026</span>
-            <h3>Unidades de saúde ampliam horário de vacinação</h3></div>
+            <h3><a href="#">Unidades de saúde ampliam horário de vacinação</a></h3></div>
           </li>
           <li class="noticia">
             <img src="img/noticia-3.svg" width="640" height="360" alt="Ilustração em marrom representando evento cultural" loading="lazy">
             <div class="corpo"><span class="tag">Cultura</span> <span class="meta">· 01/12/2026</span>
-            <h3>Programação cultural de fim de ano é divulgada</h3></div>
+            <h3><a href="#">Programação cultural de fim de ano é divulgada</a></h3></div>
           </li>
         </ul>
         <a class="btn-link" href="#">Ver todas as notícias</a>
@@ -131,6 +131,7 @@
     </div>
     <div class="container"><p class="nota-rodape">Protótipo acadêmico — pós-graduação em Desenvolvimento Web. Não é o site oficial da Prefeitura.</p></div>
   </footer>
+  <script src="js/dados-linhas.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>

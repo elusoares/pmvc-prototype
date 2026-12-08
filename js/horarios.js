@@ -1,22 +1,6 @@
-// Tela de Horários de Ônibus. Dados FICTÍCIOS para o protótipo.
+// Tela de Horários de Ônibus. Dados FICTÍCIOS (js/dados-linhas.js).
 (function () {
-  var LINHAS = [
-    { cod: 'R06', bairro: 'Senhorinha Cairo', regiao: 'Zona Leste', passa: ['Av. Brumado', 'Posto de Saúde Senhorinha Cairo', 'Terminal Central'],
-      ruas: ['Rua Senhorinha Cairo', 'Av. Brumado', 'Rua Gerson Sales', 'Praça do Posto de Saúde', 'Av. Lauro de Freitas', 'Terminal Central'],
-      ini: 5.5, fim: 22.5, int: { util: 20, sab: 30, dom: 60 } },
-    { cod: 'R09', bairro: 'Brasil', regiao: 'Zona Oeste', passa: ['Av. Juracy Magalhães', 'Posto de Saúde do Brasil', 'Centro'],
-      ruas: ['Rua Brasil', 'Av. Juracy Magalhães', 'Posto de Saúde do Brasil', 'Rua Francisco Santos', 'Praça Tancredo Neves', 'Centro'],
-      ini: 5, fim: 23, int: { util: 15, sab: 25, dom: 50 } },
-    { cod: 'D33', bairro: 'Candeias', regiao: 'Zona Oeste', passa: ['Av. Olívia Flores', 'Shopping Boulevard', 'Centro'],
-      ruas: ['Rua das Palmeiras', 'Av. Olívia Flores', 'Shopping Boulevard', 'Av. Régis Pacheco', 'Rua Siqueira Campos', 'Centro'],
-      ini: 5.5, fim: 22, int: { util: 20, sab: 30, dom: 60 } },
-    { cod: 'S01', bairro: 'Hospital Municipal', regiao: 'Linha Saúde', passa: ['Terminal Central', 'Hospital Municipal', 'UPA'],
-      ruas: ['Terminal Central', 'Av. Lauro de Freitas', 'Rua da UPA', 'Hospital Municipal'],
-      ini: 6, fim: 20, int: { util: 30, sab: 40, dom: 60 } },
-    { cod: 'V12', bairro: 'Cercadinho (distrito)', regiao: 'Distritos', passa: ['BR-116', 'Entroncamento do Cercadinho', 'Terminal Central'],
-      ruas: ['Povoado Cercadinho', 'BR-116', 'Entroncamento do Cercadinho', 'Av. Brumado', 'Terminal Central'],
-      ini: 6, fim: 18, int: { util: 60, sab: 90, dom: 120 } }
-  ];
+  var LINHAS = window.PMVC.LINHAS;
   var DIAS = { util: 'Dias úteis', sab: 'Sábado', dom: 'Domingo e feriados' };
 
   var lista = document.getElementById('lista-linhas');
@@ -28,19 +12,13 @@
   var detalhe = document.getElementById('detalhe');
   var regiaoAtiva = 'todas';
   var atual = null;
-  var ultimoBotao = null;
+  var ultimoCod = null;
 
-  function norm(s) { return s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); }
   function pad(n) { return (n < 10 ? '0' : '') + n; }
   function fmt(min) { return pad(Math.floor(min / 60) % 24) + ':' + pad(min % 60); }
 
   function renderLista() {
-    var q = norm(campo.value.trim());
-    var achadas = LINHAS.filter(function (l) {
-      var okReg = regiaoAtiva === 'todas' || l.regiao === regiaoAtiva;
-      var texto = norm([l.cod, l.bairro, l.regiao, l.passa.join(' '), l.ruas.join(' ')].join(' '));
-      return okReg && (!q || texto.indexOf(q) !== -1);
-    });
+    var achadas = window.PMVC.buscar(campo.value.trim(), regiaoAtiva);
     lista.innerHTML = '';
     achadas.forEach(function (l) {
       var li = document.createElement('li');
@@ -52,7 +30,7 @@
         '<button type="button" class="btn" data-cod="' + l.cod + '">Ver horários <span class="sr-only">da linha ' + l.cod + ' ' + l.bairro + '</span></button>';
       lista.appendChild(li);
     });
-    contagem.textContent = achadas.length === 0 ? 'Nenhuma linha encontrada. Tente outro bairro ou número.'
+    contagem.textContent = achadas.length === 0 ? 'Nenhuma linha encontrada. Tente outro bairro, número da linha ou ponto de referência.'
       : achadas.length + (achadas.length === 1 ? ' linha encontrada' : ' linhas encontradas');
     limpar.hidden = !campo.value;
   }
@@ -116,8 +94,11 @@
       : (dia === diaAtual() ? 'Não há mais saídas hoje neste sentido.' : 'Horários de ' + DIAS[dia].toLowerCase() + '.');
   }
 
-  function abrirDetalhe(cod) {
+  // Mostra o detalhe. Não mexe no histórico (quem chama decide).
+  function mostrarDetalhe(cod) {
     atual = LINHAS.filter(function (l) { return l.cod === cod; })[0];
+    if (!atual) return false;
+    ultimoCod = cod;
     document.getElementById('det-titulo').textContent = 'Linha ' + atual.cod + ' — ' + atual.bairro + ' ↔ Centro';
     document.getElementById('det-meta').textContent = 'Atualizado em dez/2026 · ' + atual.regiao;
     document.getElementById('rot-ida').textContent = 'Saída: ' + atual.bairro + ' → Centro';
@@ -127,26 +108,47 @@
     var ol = document.getElementById('itinerario');
     ol.innerHTML = '';
     atual.ruas.forEach(function (r) { var li = document.createElement('li'); li.textContent = r; ol.appendChild(li); });
-    document.getElementById('link-pdf').setAttribute('aria-label', 'Baixar tabela completa da linha ' + atual.cod + ' (PDF, 420 KB)');
+    document.getElementById('det-pdf-linha').textContent = ' da linha ' + atual.cod;
     renderDetalhe();
     vistaLista.hidden = true;
     detalhe.hidden = false;
-    document.getElementById('det-titulo').focus();
+    document.title = 'Linha ' + atual.cod + ' — Horários de Ônibus — Prefeitura de Vitória da Conquista (protótipo)';
     window.scrollTo(0, 0);
+    document.getElementById('det-titulo').focus();
+    return true;
   }
 
-  function voltar() {
+  function mostrarLista() {
     detalhe.hidden = true;
     vistaLista.hidden = false;
-    if (ultimoBotao && document.body.contains(ultimoBotao)) ultimoBotao.focus();
-    else document.getElementById('titulo-pagina').focus();
+    document.title = TITULO_LISTA;
+    var b = ultimoCod && lista.querySelector('button[data-cod="' + ultimoCod + '"]');
+    if (b) b.focus(); else document.getElementById('titulo-pagina').focus();
   }
+
+  var TITULO_LISTA = document.title;
+
+  // Cada linha tem endereço próprio (#linha-R06): o botão Voltar do celular volta para a lista
+  // e o link da linha pode ser compartilhado.
+  function codDoHash() { var m = /^#linha-([A-Za-z0-9]+)$/.exec(location.hash); return m ? m[1].toUpperCase() : null; }
 
   lista.addEventListener('click', function (e) {
     var b = e.target.closest('button[data-cod]');
-    if (b) { ultimoBotao = b; abrirDetalhe(b.getAttribute('data-cod')); }
+    if (!b) return;
+    var cod = b.getAttribute('data-cod');
+    history.pushState({ cod: cod }, '', '#linha-' + cod);
+    mostrarDetalhe(cod);
   });
-  document.getElementById('voltar').addEventListener('click', voltar);
+  document.getElementById('voltar').addEventListener('click', function () {
+    if (history.state && history.state.cod) history.back(); // volta pela pilha, como o botão do navegador
+    else { history.replaceState(null, '', location.pathname + location.search); mostrarLista(); }
+  });
+  window.addEventListener('popstate', function () {
+    var cod = codDoHash();
+    if (cod && mostrarDetalhe(cod)) return;
+    mostrarLista();
+  });
+
   document.querySelectorAll('input[name="dia"], input[name="sentido"]').forEach(function (r) { r.addEventListener('change', renderDetalhe); });
   campo.addEventListener('input', renderLista);
   limpar.addEventListener('click', function () { campo.value = ''; renderLista(); campo.focus(); });
@@ -157,10 +159,15 @@
       renderLista();
     });
   });
-  document.getElementById('link-pdf').addEventListener('click', function (e) { e.preventDefault(); });
   document.getElementById('titulo-pagina').setAttribute('tabindex', '-1');
 
+  // Termo vindo da busca da Home: só preenche o campo se tiver algo além de palavras genéricas
+  // ("ônibus", "horário de ônibus" mostram todas as linhas em vez de "nenhuma encontrada").
   var inicial = new URLSearchParams(window.location.search).get('q');
-  if (inicial) campo.value = inicial;
+  if (inicial && window.PMVC.termos(inicial).length) campo.value = inicial;
   renderLista();
+
+  // Abriu direto o link de uma linha (ex.: compartilhado por WhatsApp)
+  var codInicial = codDoHash();
+  if (codInicial) mostrarDetalhe(codInicial);
 })();
