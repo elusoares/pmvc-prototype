@@ -44,6 +44,16 @@
     });
   }
 
+  // Fecha o menu mobile ao ativar um link de navegação
+  if (nav && btnMenu) {
+    nav.addEventListener('click', function (e) {
+      if (e.target.closest('a') && nav.classList.contains('aberto')) {
+        nav.classList.remove('aberto');
+        btnMenu.setAttribute('aria-expanded', 'false');
+      }
+    });
+  }
+
   // Painéis expansíveis (clique / Enter / Espaço — nunca só hover). aria-expanded + aria-controls.
   var botoes = document.querySelectorAll('.nav-lista button[aria-controls]');
   function fechar(b) {
