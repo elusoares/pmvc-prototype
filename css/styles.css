@@ -8,6 +8,7 @@
   --borda: #c5ced8;
   --fundo: #f6f8fa;
   --foco: #ffbf00;
+  --verde: #a6c546;       /* verde do site da PMVC; texto escuro sobre ele: ~8,9:1 */
   --raio: 12px;
   --fonte: 1rem;
 }
@@ -82,9 +83,10 @@ button[aria-expanded="true"] .seta { transform: rotate(180deg); }
 .busca label { font-weight: 700; }
 .busca .linha { display: flex; flex-direction: column; gap: 10px; }
 input[type="search"], input[type="text"] { width: 100%; min-height: 52px; padding: 0 14px; font: inherit; border: 2px solid var(--borda); border-radius: 8px; color: var(--texto); background: #fff; }
-.btn { min-height: 52px; padding: 0 24px; border-radius: 8px; border: 0; background: var(--foco); color: #1a1a1a; font: inherit; font-weight: 800; cursor: pointer; }
-.btn:hover { filter: brightness(.95); }
+.btn { min-height: 52px; padding: 0 24px; border-radius: 8px; border: 0; background: var(--verde); color: var(--texto); font: inherit; font-weight: 800; cursor: pointer; }
+.btn:hover { background: #b8d35e; }
 .btn-sec { background: #fff; color: var(--azul-escuro); border: 2px solid var(--azul); }
+.btn-sec:hover { background: var(--azul-claro); }
 .msg-erro { background: #fff; color: #8a0000; border-left: 6px solid #8a0000; padding: 10px 12px; border-radius: 6px; font-weight: 600; }
 .msg-erro[hidden] { display: none; }
 
