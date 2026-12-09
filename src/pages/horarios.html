@@ -50,7 +50,7 @@
         <div class="detalhe-topo">
           <button type="button" class="btn btn-sec" id="voltar">← Voltar para todas as linhas</button>
         </div>
-        <h2 id="det-titulo" tabindex="-1"></h2>
+        <h2 id="det-titulo" tabindex="-1">Detalhes da linha</h2>
         <p class="meta" id="det-meta"></p>
 
         <fieldset>
@@ -65,8 +65,8 @@
         <fieldset>
           <legend>Sentido da viagem</legend>
           <div class="segmento">
-            <input type="radio" name="sentido" id="sent-ida" value="ida" checked><label for="sent-ida" id="rot-ida"></label>
-            <input type="radio" name="sentido" id="sent-volta" value="volta"><label for="sent-volta" id="rot-volta"></label>
+            <input type="radio" name="sentido" id="sent-ida" value="ida" checked><label for="sent-ida" id="rot-ida">Saída: bairro → Centro</label>
+            <input type="radio" name="sentido" id="sent-volta" value="volta"><label for="sent-volta" id="rot-volta">Saída: Centro → bairro</label>
           </div>
         </fieldset>
 
@@ -74,7 +74,7 @@
 
         <div class="tabela-wrap">
           <table>
-            <caption id="cap-tabela"></caption>
+            <caption id="cap-tabela">Horários de saída</caption>
             <thead><tr><th scope="col">Período</th><th scope="col">Horários de saída</th></tr></thead>
             <tbody id="corpo-tabela"></tbody>
           </table>
